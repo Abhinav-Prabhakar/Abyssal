@@ -1,0 +1,764 @@
+{
+  "schema": "submarine.exterior/1",
+  "generated_utc": "2026-12-12T17:02:51Z",
+  "vessel": {
+    "name": "RV Erebus",
+    "class": "research submarine",
+    "loa_m": 64.0,
+    "hull_length_m": 58.0,
+    "hull_diameter_m": 8.4
+  },
+  "units": "metres",
+  "convention": {
+    "blender": {
+      "forward": "-Y",
+      "up": "+Z",
+      "starboard": "+X"
+    },
+    "gltf": {
+      "forward": "+Z",
+      "up": "+Y",
+      "starboard": "+X"
+    },
+    "origin": "hull centre, centreline, mid-length",
+    "up_axis_note": "export_yup=True; bow maps to glTF +Z",
+    "node_extras": {
+      "pivot_name": "pivot identity on PIVOT_* empty nodes",
+      "axis": "runtime rotation axis on PIVOT_* nodes",
+      "runtime": "runtime role on PIVOT_* nodes",
+      "socket_name": "socket identity on SOCKET_* empty nodes"
+    }
+  },
+  "materials": [
+    "hull_anechoic",
+    "hull_paint",
+    "safety_yellow",
+    "black_rubber",
+    "bronze",
+    "stainless",
+    "glass",
+    "emissive_white",
+    "red_oxide"
+  ],
+  "source_triangles": {
+    "triangles": 71032,
+    "objects": 690,
+    "tiers": {
+      "0": 28364,
+      "1": 11700,
+      "2": 30968
+    },
+    "categories": {
+      "anodes": 2588,
+      "bridge": 268,
+      "bridge_detail": 2224,
+      "cables": 1552,
+      "casing": 2124,
+      "casing_detail": 784,
+      "deck_detail": 420,
+      "deck_fittings": 3768,
+      "docking": 256,
+      "doors": 2240,
+      "fittings": 176,
+      "hatch": 1856,
+      "hull": 11676,
+      "hull_detail": 7080,
+      "hull_openings": 1824,
+      "keel": 1340,
+      "lights": 1640,
+      "manipulator": 984,
+      "masts": 1276,
+      "name": 2928,
+      "planes": 3584,
+      "portholes": 4440,
+      "propeller": 7352,
+      "rails": 2996,
+      "research": 216,
+      "rudder": 928,
+      "sail": 836,
+      "sail_detail": 320,
+      "sonar": 1420,
+      "stern_details": 208,
+      "vent": 1728
+    }
+  },
+  "models": [
+    {
+      "lod": 0,
+      "label": "LOD0",
+      "file": "sub_exterior.glb",
+      "triangles": 71032,
+      "bytes": 1988916,
+      "bbox_gltf": {
+        "min": [
+          -5.4,
+          -4.255,
+          -31.999
+        ],
+        "max": [
+          5.4,
+          13.4001,
+          32.035
+        ],
+        "size": [
+          10.8,
+          17.6551,
+          64.034
+        ]
+      },
+      "nodes": [
+        "Fittings_LOD0",
+        "Hull_LOD0",
+        "Manipulator_LOD0",
+        "PIVOT_manipulator",
+        "Radar_LOD0",
+        "PIVOT_mast_radar",
+        "Periscope_LOD0",
+        "PIVOT_periscope",
+        "Plane_Port_LOD0",
+        "PIVOT_plane_port",
+        "Plane_Stbd_LOD0",
+        "PIVOT_plane_stbd",
+        "Propeller_LOD0",
+        "PIVOT_propeller",
+        "Rudder_LOD0",
+        "PIVOT_rudder",
+        "SOCKET_docking",
+        "SOCKET_floodlight_1",
+        "SOCKET_floodlight_2",
+        "SOCKET_floodlight_3",
+        "SOCKET_floodlight_4",
+        "SOCKET_hatch_bridge",
+        "SOCKET_hatch_forward",
+        "SOCKET_nav_port",
+        "SOCKET_nav_stbd",
+        "SOCKET_strobe"
+      ],
+      "mesh_nodes": {
+        "Fittings_LOD0": {
+          "mesh_index": 0,
+          "primitives": 9
+        },
+        "Hull_LOD0": {
+          "mesh_index": 1,
+          "primitives": 3
+        },
+        "Manipulator_LOD0": {
+          "mesh_index": 2,
+          "primitives": 6
+        },
+        "Radar_LOD0": {
+          "mesh_index": 3,
+          "primitives": 3
+        },
+        "Periscope_LOD0": {
+          "mesh_index": 4,
+          "primitives": 3
+        },
+        "Plane_Port_LOD0": {
+          "mesh_index": 5,
+          "primitives": 1
+        },
+        "Plane_Stbd_LOD0": {
+          "mesh_index": 6,
+          "primitives": 1
+        },
+        "Propeller_LOD0": {
+          "mesh_index": 7,
+          "primitives": 2
+        },
+        "Rudder_LOD0": {
+          "mesh_index": 8,
+          "primitives": 1
+        }
+      },
+      "pivot_children": {
+        "PIVOT_manipulator": [
+          "Manipulator_LOD0"
+        ],
+        "PIVOT_mast_radar": [
+          "Radar_LOD0"
+        ],
+        "PIVOT_periscope": [
+          "Periscope_LOD0"
+        ],
+        "PIVOT_plane_port": [
+          "Plane_Port_LOD0"
+        ],
+        "PIVOT_plane_stbd": [
+          "Plane_Stbd_LOD0"
+        ],
+        "PIVOT_propeller": [
+          "Propeller_LOD0"
+        ],
+        "PIVOT_rudder": [
+          "Rudder_LOD0"
+        ]
+      },
+      "materials": [
+        "hull_anechoic",
+        "hull_paint",
+        "safety_yellow",
+        "black_rubber",
+        "bronze",
+        "stainless",
+        "glass",
+        "emissive_white",
+        "red_oxide"
+      ],
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ]
+    },
+    {
+      "lod": 1,
+      "label": "LOD1",
+      "file": "sub_exterior_lod1.glb",
+      "triangles": 29745,
+      "bytes": 814932,
+      "bbox_gltf": {
+        "min": [
+          -5.4,
+          -4.255,
+          -31.9925
+        ],
+        "max": [
+          5.4,
+          13.4001,
+          32.035
+        ],
+        "size": [
+          10.8,
+          17.6551,
+          64.0275
+        ]
+      },
+      "nodes": [
+        "Fittings_LOD1",
+        "Hull_LOD1",
+        "Manipulator_LOD1",
+        "PIVOT_manipulator",
+        "Radar_LOD1",
+        "PIVOT_mast_radar",
+        "Periscope_LOD1",
+        "PIVOT_periscope",
+        "Plane_Port_LOD1",
+        "PIVOT_plane_port",
+        "Plane_Stbd_LOD1",
+        "PIVOT_plane_stbd",
+        "Propeller_LOD1",
+        "PIVOT_propeller",
+        "Rudder_LOD1",
+        "PIVOT_rudder",
+        "SOCKET_docking",
+        "SOCKET_floodlight_1",
+        "SOCKET_floodlight_2",
+        "SOCKET_floodlight_3",
+        "SOCKET_floodlight_4",
+        "SOCKET_hatch_bridge",
+        "SOCKET_hatch_forward",
+        "SOCKET_nav_port",
+        "SOCKET_nav_stbd",
+        "SOCKET_strobe"
+      ],
+      "mesh_nodes": {
+        "Fittings_LOD1": {
+          "mesh_index": 0,
+          "primitives": 8
+        },
+        "Hull_LOD1": {
+          "mesh_index": 1,
+          "primitives": 3
+        },
+        "Manipulator_LOD1": {
+          "mesh_index": 2,
+          "primitives": 6
+        },
+        "Radar_LOD1": {
+          "mesh_index": 3,
+          "primitives": 3
+        },
+        "Periscope_LOD1": {
+          "mesh_index": 4,
+          "primitives": 3
+        },
+        "Plane_Port_LOD1": {
+          "mesh_index": 5,
+          "primitives": 1
+        },
+        "Plane_Stbd_LOD1": {
+          "mesh_index": 6,
+          "primitives": 1
+        },
+        "Propeller_LOD1": {
+          "mesh_index": 7,
+          "primitives": 1
+        },
+        "Rudder_LOD1": {
+          "mesh_index": 8,
+          "primitives": 1
+        }
+      },
+      "pivot_children": {
+        "PIVOT_manipulator": [
+          "Manipulator_LOD1"
+        ],
+        "PIVOT_mast_radar": [
+          "Radar_LOD1"
+        ],
+        "PIVOT_periscope": [
+          "Periscope_LOD1"
+        ],
+        "PIVOT_plane_port": [
+          "Plane_Port_LOD1"
+        ],
+        "PIVOT_plane_stbd": [
+          "Plane_Stbd_LOD1"
+        ],
+        "PIVOT_propeller": [
+          "Propeller_LOD1"
+        ],
+        "PIVOT_rudder": [
+          "Rudder_LOD1"
+        ]
+      },
+      "materials": [
+        "hull_paint",
+        "safety_yellow",
+        "black_rubber",
+        "bronze",
+        "stainless",
+        "glass",
+        "emissive_white",
+        "red_oxide",
+        "hull_anechoic"
+      ],
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ]
+    },
+    {
+      "lod": 2,
+      "label": "LOD2",
+      "file": "sub_exterior_lod2.glb",
+      "triangles": 8390,
+      "bytes": 237872,
+      "bbox_gltf": {
+        "min": [
+          -5.4,
+          -4.2101,
+          -31.9846
+        ],
+        "max": [
+          5.4,
+          13.4001,
+          32.0009
+        ],
+        "size": [
+          10.8,
+          17.6102,
+          63.9854
+        ]
+      },
+      "nodes": [
+        "Fittings_LOD2",
+        "Hull_LOD2",
+        "Manipulator_LOD2",
+        "PIVOT_manipulator",
+        "Radar_LOD2",
+        "PIVOT_mast_radar",
+        "Periscope_LOD2",
+        "PIVOT_periscope",
+        "Plane_Port_LOD2",
+        "PIVOT_plane_port",
+        "Plane_Stbd_LOD2",
+        "PIVOT_plane_stbd",
+        "Propeller_LOD2",
+        "PIVOT_propeller",
+        "Rudder_LOD2",
+        "PIVOT_rudder",
+        "SOCKET_docking",
+        "SOCKET_floodlight_1",
+        "SOCKET_floodlight_2",
+        "SOCKET_floodlight_3",
+        "SOCKET_floodlight_4",
+        "SOCKET_hatch_bridge",
+        "SOCKET_hatch_forward",
+        "SOCKET_nav_port",
+        "SOCKET_nav_stbd",
+        "SOCKET_strobe"
+      ],
+      "mesh_nodes": {
+        "Fittings_LOD2": {
+          "mesh_index": 0,
+          "primitives": 7
+        },
+        "Hull_LOD2": {
+          "mesh_index": 1,
+          "primitives": 3
+        },
+        "Manipulator_LOD2": {
+          "mesh_index": 2,
+          "primitives": 3
+        },
+        "Radar_LOD2": {
+          "mesh_index": 3,
+          "primitives": 1
+        },
+        "Periscope_LOD2": {
+          "mesh_index": 4,
+          "primitives": 1
+        },
+        "Plane_Port_LOD2": {
+          "mesh_index": 5,
+          "primitives": 1
+        },
+        "Plane_Stbd_LOD2": {
+          "mesh_index": 6,
+          "primitives": 1
+        },
+        "Propeller_LOD2": {
+          "mesh_index": 7,
+          "primitives": 1
+        },
+        "Rudder_LOD2": {
+          "mesh_index": 8,
+          "primitives": 1
+        }
+      },
+      "pivot_children": {
+        "PIVOT_manipulator": [
+          "Manipulator_LOD2"
+        ],
+        "PIVOT_mast_radar": [
+          "Radar_LOD2"
+        ],
+        "PIVOT_periscope": [
+          "Periscope_LOD2"
+        ],
+        "PIVOT_plane_port": [
+          "Plane_Port_LOD2"
+        ],
+        "PIVOT_plane_stbd": [
+          "Plane_Stbd_LOD2"
+        ],
+        "PIVOT_propeller": [
+          "Propeller_LOD2"
+        ],
+        "PIVOT_rudder": [
+          "Rudder_LOD2"
+        ]
+      },
+      "materials": [
+        "hull_paint",
+        "safety_yellow",
+        "black_rubber",
+        "stainless",
+        "glass",
+        "emissive_white",
+        "red_oxide",
+        "hull_anechoic",
+        "bronze"
+      ],
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ]
+    }
+  ],
+  "pivots": [
+    {
+      "name": "PIVOT_propeller",
+      "runtime": "propeller",
+      "position_blender": [
+        0.0,
+        30.55,
+        0.0
+      ],
+      "position_gltf": [
+        0.0,
+        0.0,
+        -30.55
+      ],
+      "axis_gltf": "Z",
+      "axis_blender": "y"
+    },
+    {
+      "name": "PIVOT_rudder",
+      "runtime": "rudder",
+      "position_blender": [
+        0.0,
+        31.24,
+        0.0
+      ],
+      "position_gltf": [
+        0.0,
+        0.0,
+        -31.24
+      ],
+      "axis_gltf": "Y",
+      "axis_blender": "z"
+    },
+    {
+      "name": "PIVOT_plane_port",
+      "runtime": "plane_port",
+      "position_blender": [
+        -1.75,
+        26.4,
+        -0.2
+      ],
+      "position_gltf": [
+        -1.75,
+        -0.2,
+        -26.4
+      ],
+      "axis_gltf": "X",
+      "axis_blender": "x"
+    },
+    {
+      "name": "PIVOT_plane_stbd",
+      "runtime": "plane_stbd",
+      "position_blender": [
+        1.75,
+        26.4,
+        -0.2
+      ],
+      "position_gltf": [
+        1.75,
+        -0.2,
+        -26.4
+      ],
+      "axis_gltf": "X",
+      "axis_blender": "x"
+    },
+    {
+      "name": "PIVOT_periscope",
+      "runtime": "periscope",
+      "position_blender": [
+        -0.35,
+        -8.3,
+        6.08
+      ],
+      "position_gltf": [
+        -0.35,
+        6.08,
+        8.3
+      ],
+      "axis_gltf": "Y",
+      "axis_blender": "z"
+    },
+    {
+      "name": "PIVOT_mast_radar",
+      "runtime": "radar",
+      "position_blender": [
+        0.35,
+        -7.2,
+        6.08
+      ],
+      "position_gltf": [
+        0.35,
+        6.08,
+        7.2
+      ],
+      "axis_gltf": "Y",
+      "axis_blender": "z"
+    },
+    {
+      "name": "PIVOT_manipulator",
+      "runtime": "manipulator",
+      "position_blender": [
+        2.2,
+        -22.0,
+        -3.55
+      ],
+      "position_gltf": [
+        2.2,
+        -3.55,
+        22.0
+      ],
+      "axis_gltf": "Y",
+      "axis_blender": "z"
+    }
+  ],
+  "sockets": [
+    {
+      "name": "SOCKET_floodlight_1",
+      "label": "port bow work flood",
+      "position_blender": [
+        -1.25,
+        -24.18,
+        4.75
+      ],
+      "position_gltf": [
+        -1.25,
+        4.75,
+        24.18
+      ]
+    },
+    {
+      "name": "SOCKET_floodlight_2",
+      "label": "starboard bow work flood",
+      "position_blender": [
+        1.25,
+        -24.18,
+        4.75
+      ],
+      "position_gltf": [
+        1.25,
+        4.75,
+        24.18
+      ]
+    },
+    {
+      "name": "SOCKET_floodlight_3",
+      "label": "port sail flood",
+      "position_blender": [
+        -1.07,
+        -11.17,
+        5.5
+      ],
+      "position_gltf": [
+        -1.07,
+        5.5,
+        11.17
+      ]
+    },
+    {
+      "name": "SOCKET_floodlight_4",
+      "label": "starboard sail flood",
+      "position_blender": [
+        1.07,
+        -11.17,
+        5.5
+      ],
+      "position_gltf": [
+        1.07,
+        5.5,
+        11.17
+      ]
+    },
+    {
+      "name": "SOCKET_nav_port",
+      "label": "red navigation light",
+      "position_blender": [
+        -0.99,
+        -10.7,
+        5.9
+      ],
+      "position_gltf": [
+        -0.99,
+        5.9,
+        10.7
+      ]
+    },
+    {
+      "name": "SOCKET_nav_stbd",
+      "label": "green navigation light",
+      "position_blender": [
+        0.99,
+        -10.7,
+        5.9
+      ],
+      "position_gltf": [
+        0.99,
+        5.9,
+        10.7
+      ]
+    },
+    {
+      "name": "SOCKET_strobe",
+      "label": "amber mast strobe",
+      "position_blender": [
+        0.35,
+        -7.2,
+        10.38
+      ],
+      "position_gltf": [
+        0.35,
+        10.38,
+        7.2
+      ]
+    },
+    {
+      "name": "SOCKET_hatch_bridge",
+      "label": "bridge / sail hatch",
+      "position_blender": [
+        0.28,
+        -5.0,
+        6.36
+      ],
+      "position_gltf": [
+        0.28,
+        6.36,
+        5.0
+      ]
+    },
+    {
+      "name": "SOCKET_hatch_forward",
+      "label": "forward escape hatch",
+      "position_blender": [
+        0.0,
+        -27.0,
+        4.86
+      ],
+      "position_gltf": [
+        0.0,
+        4.86,
+        27.0
+      ]
+    },
+    {
+      "name": "SOCKET_docking",
+      "label": "aft docking / ROV station",
+      "position_blender": [
+        0.0,
+        24.0,
+        4.45
+      ],
+      "position_gltf": [
+        0.0,
+        4.45,
+        -24.0
+      ]
+    }
+  ],
+  "coverage": {
+    "modelled": [
+      "pressure hull loft with bow sonar blister",
+      "engine casing, low sail, open bridge and windscreen",
+      "bridge and forward escape hatches with dogs and hinges",
+      "portholes, torpedo door outlines, flood ports, anodes",
+      "7-blade skewback propeller in a ring guard",
+      "4 stern control planes, rudder, actuators",
+      "periscope, radar mast, whip antennas, snorkel",
+      "deck rails, cleats, life rafts, floodlights, nav lights",
+      "manipulator arm with jaws and wrist light"
+    ],
+    "approximate": [
+      "anechoic tile detail is supplied by the runtime shader",
+      "hull weld seams are geometric beads, not true plate seams",
+      "text and decals are extruded geometry, not textures",
+      "interior, ballast detail and prop wash are out of scope"
+    ]
+  },
+  "qa": {
+    "bbox_gltf_lod0": {
+      "min": [
+        -5.4,
+        -4.255,
+        -31.999
+      ],
+      "max": [
+        5.4,
+        13.4001,
+        32.035
+      ],
+      "size": [
+        10.8,
+        17.6551,
+        64.034
+      ]
+    },
+    "triangles_lod0": 71032,
+    "render_dir": "art/renders"
+  }
+}

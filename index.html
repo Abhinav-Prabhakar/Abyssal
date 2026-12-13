@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05080a" />
+    <meta name="description" content="ABYSSAL — a photoreal submarine simulator aboard RV Erebus." />
+    <title>ABYSSAL — RV Erebus</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305080a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%237fb58a' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%237fb58a'/%3E%3C/svg%3E"
+    />
+    <style>
+      html, body { margin: 0; height: 100%; background: #05080a; overflow: hidden; }
+      #boot {
+        position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 22px; background: #05080a;
+        color: #d9d3c4; font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+        letter-spacing: 0.22em; text-transform: uppercase; transition: opacity 0.8s ease;
+      }
+      #boot .mark { font: 34px/1 ui-serif, Georgia, serif; letter-spacing: 0.34em; text-indent: 0.34em; }
+      #boot .rule { width: 180px; height: 1px; background: #3a3f3f; }
+      #boot .sub { color: #8a918c; font-size: 9px; letter-spacing: 0.28em; }
+      #boot .bar { width: 180px; height: 1px; background: #23282a; overflow: hidden; }
+      #boot .bar i { display: block; height: 100%; width: 0%; background: #c9a25a; transition: width 0.25s ease; }
+      #boot.hide { opacity: 0; pointer-events: none; }
+      canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="boot">
+      <div class="mark">ABYSSAL</div>
+      <div class="rule"></div>
+      <div class="sub" id="boot-label">Initialising ballast systems</div>
+      <div class="bar"><i id="boot-bar"></i></div>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

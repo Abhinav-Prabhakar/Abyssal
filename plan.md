@@ -1,0 +1,172 @@
+# ABYSSAL — Photoreal Submarine Simulator
+
+**Master plan & index.** Project name: **Abyssal**. Vessel: **RV Erebus**, a 64 m diesel-electric deep-ocean research submarine. Target: a playable, cinematic, first-person submarine simulator running at a locked **60 FPS on Apple M2 / 8 GB** in the browser, with Blender-authored assets.
+
+---
+
+## 1. Vision
+
+You start on the surface at dawn, the hull ticking as it warms in the sun. You drop through the bridge hatch, walk the spine of the boat, sit at the helm, and flood the ballast tanks. The world outside goes from gold to teal to ink. Kelp forests give way to coral gardens, then a broken freighter, then hydrothermal vents breathing black smoke into the dark. You drive with real inertia — a 1,860-tonne object that does not want to stop. You can leave the helm, walk the decks, stand in the observation blister while a humpback passes close enough to make the hull sing.
+
+**Pillars**
+
+1. **Believable water.** One continuous ocean from above the surface to 650 m: Gerstner swell, Snell's window, total internal reflection, depth absorption, caustics, god rays, marine snow, hull wake, propeller cavitation.
+2. **A submarine you can feel.** Real mass, real drag, real ballast. The boat settles when you flood, rises when you blow, and leans into a turn.
+3. **A place, not a tech demo.** A coherent 2 km × 2 km continental shelf with six named biomes and a hand-placed expedition route.
+4. **Two ways to inhabit it.** Drive from the helm / exterior chase camera, or walk the full two-deck interior in first person and operate stations by hand.
+5. **Restraint in service of realism.** Filmic grade, physical lens behaviour, minimal HUD, diegetic gauges, synthesized diegetic audio.
+
+**Definition of done (MVP+):** Menu → depart → drive on the surface → flood and dive → walk interior → read working gauges → kelp forest, reef, wreck and vent all visitable → photo mode → stable 60 FPS with adaptive quality → no console errors → `npm run build` clean.
+
+---
+
+## 2. What the player can do
+
+| Action | Where | Input |
+|---|---|---|
+| Helm: throttle, rudder, dive planes | Helm seat (interior) or exterior | W/S, A/D, ↑/↓, mouse drag levers |
+| Flood / blow ballast | Dive station or helm | Space (blow), C (flood) |
+| Auto depth / auto heading | Helm | G, H |
+| Sonar ping + waterfall | Sonar shack | X; click console |
+| Floodlights, interior lights, red night lights | Anywhere | L, K |
+| Periscope / masts | Control room | P |
+| Walk interior, climb ladders | On foot | WASD, mouse, E, ladder auto-mantle |
+| Camera modes | Anywhere | Tab cycles: helm / walk / chase / orbit / photo |
+| Photo mode + capture | Anywhere | P in chase/walk? — dedicated key `F2`, saves PNG |
+| Fast travel to stations | Interior | Click a station on the deck plan |
+| Expedition log | Anywhere | J |
+
+No guns, no arcade damage. Collisions are soft and recoverable. The fantasy is competence and awe.
+
+---
+
+## 3. Technical stack
+
+- **Rendering:** Three.js r18x (WebGL2), custom ShaderMaterials for water, seabed, caustics, kelp, fish, volumetrics. `postprocessing` via Three's EffectComposer with hand-written passes.
+- **Language/build:** TypeScript, Vite, no framework for the 3D layer. DOM + CSS for UI (sharper text, cheaper than canvas UI).
+- **Assets:** Blender 5.3 headless Python builds → glTF binary (`.glb`), PBR textures baked/generated procedurally → WebP. No runtime downloads.
+- **Physics:** bespoke fixed-step (120 Hz) rigid-body-ish submarine model + heightfield collision. No external physics engine.
+- **Audio:** Web Audio synthesis + generated impulse responses; engine loop is granular synthesis, sonar is a synthesized chirp through a custom convolution reverb.
+- **Quality:** adaptive render scale, three quality tiers, instancing everywhere, GPU vertex animation, baked AO for interior.
+- **Target machine:** Apple M2 8-core GPU, 8 GB, 1440×900 logical (Retina 2×). Chrome. Budget below.
+
+---
+
+## 4. Performance contract (non-negotiable)
+
+Measured on the M2 at 1440×900, "High" tier:
+
+- **Frame time p95 ≤ 16.6 ms**, adaptive scaler allowed to dip resolution to 0.65× before dropping effects.
+- ≤ **450 draw calls** visible; ≤ **2.8 M triangles** submitted (after culling/LOD).
+- ≤ **1.2 GB** JS heap + GPU textures; initial download ≤ **35 MB** (gzip/br compressed glb + webp).
+- Initial interactive load ≤ **8 s** on a warm cache, ≤ 15 s cold.
+- Zero per-frame allocations in the hot path (pooled vectors, typed arrays).
+- Interior never rendered while outside; distant biomes culled by zone; fish animated on GPU.
+- Quality tiers: **Cinematic** (photo mode, pauses sim), **High** (default), **Balanced** (1.0× DPR cap, fewer particles, no god-ray raymarch), **Battery** (0.75× scale, reduced scatter).
+
+Full budgets and tactics: `plan/07-rendering-and-performance.md`.
+
+---
+
+## 5. Delivery milestones
+
+| # | Milestone | Gate |
+|---|---|---|
+| 0 | Plans (this document set) | Signed off |
+| 1 | Skeleton: Vite, engine loop, input, quality manager, loading screen | Empty stage at 60 FPS |
+| 2 | Ocean + sky + seabed + caustics + post FX | Screenshot quality bar met; ≥ 70 FPS |
+| 3 | Blender exterior hull + materials + propeller + lights | GLB inspected, silhouette reads at 20 m |
+| 4 | Submarine physics, ballast, autopilot, chase camera | Boat handles; surface/dive transition smooth |
+| 5 | Interior geometry + walk controller + stations + gauges | Two decks walkable, no gaps, 60 FPS indoors |
+| 6 | Flora/fauna + six biomes + landmarks + particles | Kelp/reef/wreck/vent shots are "wow" |
+| 7 | HUD, menus, audio, photo mode, expedition log | Cohesive product, no placeholder UI |
+| 8 | Performance hardening, QA matrix, README, git push | All contracts pass |
+
+---
+
+## 6. Repository layout
+
+```
+Submarine/
+├── plan.md                    ← this file
+├── plan/                      ← the document set
+├── index.html
+├── src/
+│   ├── main.ts                ← bootstrap, state machine
+│   ├── core/                  ← loop, input, quality, assets, audio bus
+│   ├── world/                 ← ocean, sky, terrain, scatter, creatures, particles, biomes
+│   ├── sub/                   ← hull assembly, physics, systems, propeller, lights
+│   ├── interior/              ← walk controller, stations, gauges, sonar console
+│   ├── camera/                ← director + camera rigs
+│   ├── ui/                    ← DOM UI, HUD, menus, photo mode
+│   ├── fx/                    ← post-processing passes, caustics, god rays
+│   └── data/                  ← tuning constants, species, landmarks, text
+├── shaders/                   ← GLSL chunks imported as strings
+├── art/
+│   ├── scripts/               ← Blender headless build scripts
+│   ├── source/                ← .blend files (generated, versioned)
+│   └── renders/               ← beauty renders for QA
+├── public/
+│   ├── models/                ← exported .glb
+│   └── textures/              ← generated .webp
+├── tools/                     ← asset build + QA scripts
+└── docs/                      ← screenshots, this plan rendered
+```
+
+---
+
+## 7. The document set
+
+1. [`plan/01-art-direction.md`](plan/01-art-direction.md) — look, light, grade, lens, typography, UI language.
+2. [`plan/02-world-and-ocean.md`](plan/02-world-and-ocean.md) — bathymetry, biomes, water optics, weather, landmarks.
+3. [`plan/03-submarine-exterior.md`](plan/03-submarine-exterior.md) — RV Erebus dimensions, hull loft, fittings, materials, Blender pipeline.
+4. [`plan/04-interior-floorplan.md`](plan/04-interior-floorplan.md) — full deck plans, compartments, furniture, lighting, stations, traffic flow.
+5. [`plan/05-simulation-and-controls.md`](plan/05-simulation-and-controls.md) — physics model, systems, cameras, input, missions.
+6. [`plan/06-flora-fauna.md`](plan/06-flora-fauna.md) — species list, counts, animation, placement rules, LOD budgets.
+7. [`plan/07-rendering-and-performance.md`](plan/07-rendering-and-performance.md) — render graph, shaders, budgets, adaptive quality, memory.
+8. [`plan/08-asset-pipeline.md`](plan/08-asset-pipeline.md) — Blender scripts, naming, bakes, export/compression, budgets.
+9. [`plan/09-ui-audio-narrative.md`](plan/09-ui-audio-narrative.md) — screens, HUD, sonar, expedition log, synthesized audio design.
+10. [`plan/10-quality-and-testing.md`](plan/10-quality-and-testing.md) — QA matrix, FPS harness, visual checkpoints, failure modes.
+11. [`plan/11-build-plan.md`](plan/11-build-plan.md) — work breakdown, subagent ownership, file contracts, integration order.
+
+---
+
+## 8. Key risks & mitigations
+
+| Risk | Mitigation |
+|---|---|
+| 8 GB RAM / unified memory throttling | Bake interior lighting, tiny textures, GPU-instanced life, no runtime texture generation above 1024 except hull/facade atlases |
+| Blender → glTF material loss | Bake procedurals to albedo/ORM; carry smooth groups and custom normals; validate with a Three.js inspection scene |
+| Water looks like a game | Single physically-motivated scattering model, strong negative space, restrained caustics, no neon; reference photography grading |
+| Interior is a corridor of boxes | Real deck plan with sightline design, overhead piping/cable trays, wear decals, warm/cool light contrast, props with stories |
+| Scope explosion | Milestones with gates; each milestone independently demoable; cut photo scoring before cutting ocean |
+| Subagent collisions | Explicit file ownership and shared contracts in `plan/11`; integration by lead only |
+
+---
+
+## 9. Controls card (final)
+
+**Drive:** W/S throttle +/−, A/D rudder, ↑/↓ dive planes, Space blow ballast, C flood ballast, Shift emergency power, L floodlights, K interior lights, X sonar ping, M masts, R auto-depth, T auto-heading, F2 photo mode.
+
+**Walk:** WASD, mouse look, Shift run, E interact, F flashlight, ladder climb (W), Esc release cursor.
+
+**Camera:** Tab cycle chase / helm / orbit / walk. Scroll zoom in chase/orbit. Right-drag orbit. `1–4` direct camera presets.
+
+**Menu:** Esc pauses. `J` expedition log. `H` help overlay (holds).
+
+---
+
+## 10. Ambient narrative
+
+The boat is the **RV Erebus**, on charter to the **Kermadec Survey**. The expedition log frames four discoveries:
+
+1. **The Kelp Cathedral** — dawn departure, photograph the canopy.
+2. **The Verglas** — a 1927 freighter broken on the shelf edge at 210 m; her telegraph still answers the ping.
+3. **The Choir** — humpback pod over the abyssal plain at dusk.
+4. **Erebus Vent Field** — 420 m, black smokers and tube worms; the reason the boat exists.
+
+No cutscenes. The log updates when you are near and looking. The world tells it.
+
+---
+
+*Plan authored for build on 2026-12-12. Machine: Apple M2, 8 GB, macOS, Chrome. Blender 5.3.0.*
