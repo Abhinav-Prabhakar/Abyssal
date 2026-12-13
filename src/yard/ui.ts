@@ -677,7 +677,7 @@ export class YardUI {
       { value: 'myring', label: 'Teardrop', note: 'Torpedo body: low drag, less volume.' },
       { value: 'superellipse', label: 'Boxy', note: 'Wide, stable work-class hull.' },
       { value: 'frame', label: 'Frame', note: 'Open-frame AUV: cylinders in a cage.' },
-      { value: 'custom', label: 'Tapered', note: 'Custom taper, capsule family.' },
+      { value: 'custom', label: 'Tapered', note: 'Straight taper, drawn hull.' },
     ], (x) => x.design.hull.form, (d, v) => ({ ...d, hull: { ...d.hull, form: v as Design['hull']['form'] } })));
 
     const dims = p.section('Dimensions', 'metres');

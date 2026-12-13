@@ -56,7 +56,7 @@ function sectionWidth(a: number, b: number, p: number, y: number): number {
 
 interface ProfilePoint { a: number; b: number; p: number }
 
-function profileAt(form: HullFamily, L: number, D: number, d: Design, t: number): ProfilePoint {
+function profileAt(form: HullFamily, L: number, D: number, d: Design, t: number, tapered = false): ProfilePoint {
   const R = D / 2;
   if (form === 'frame') {
     const vTarget = 0.19 * (L / 3.2) * Math.pow(D / 0.6, 2);
@@ -100,13 +100,20 @@ function profileAt(form: HullFamily, L: number, D: number, d: Design, t: number)
     const p = 2 + (pMid - 2) * blend;
     return { a: R * ax, b: R * ax, p };
   }
-  // capsule / custom: cylinder with prolate ellipsoid caps
+  // capsule / custom: cylinder with tapered ends. The capsule rounds its caps
+  // as prolate ellipsoids; the custom family pulls them straight with a small
+  // blunt tip so the shape reads as a drawn taper, not a second capsule.
   const cN = clamp(R * (0.9 + 1.6 * d.hull.noseTaper), 0.08, 0.48 * L);
   const cT = clamp(R * (0.9 + 1.6 * d.hull.tailTaper), 0.08, 0.48 * L);
   const scale = Math.min(1, (0.94 * L) / (cN + cT));
   const cn = cN * scale;
   const ct = cT * scale;
   let r = R;
+  if (tapered) {
+    if (t < ct) r = R * (0.05 + 0.95 * (t / ct));
+    else if (t > L - cn) r = R * (0.05 + 0.95 * ((L - t) / cn));
+    return { a: r, b: r, p: 2 };
+  }
   if (t < ct) r = R * Math.sqrt(Math.max(0, 1 - Math.pow((ct - t) / ct, 2)));
   else if (t > L - cn) r = R * Math.sqrt(Math.max(0, 1 - Math.pow((t - (L - cn)) / cn, 2)));
   return { a: r, b: r, p: 2 };
@@ -176,7 +183,7 @@ export function buildHull(d: Design): HullGeometry {
   for (let i = 0; i <= N; i++) {
     const s = i / N;
     const t = s * L;
-    const prof = profileAt(form, L, D, d, t);
+    const prof = profileAt(form, L, D, d, t, d.hull.form === 'custom');
     const area = sectionArea(prof.a, prof.b, prof.p);
     const perimeter = sectionPerimeter(prof.a, prof.b, prof.p);
     stations.push({
