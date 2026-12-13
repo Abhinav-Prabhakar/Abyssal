@@ -1,6 +1,11 @@
-# ABYSSAL — Photoreal Submarine Simulator
+# ABYSSAL — Photoreal Submarine Simulator & Submarine Sandbox
 
-**Master plan & index.** Project name: **Abyssal**. Vessel: **RV Erebus**, a 64 m diesel-electric deep-ocean research submarine. Target: a playable, cinematic, first-person submarine simulator running at a locked **60 FPS on Apple M2 / 8 GB** in the browser, with Blender-authored assets.
+**Master plan & index.** Project name: **Abyssal**. Two modes, one vessel and one design yard:
+
+- **Expedition** — you drive and walk the **RV Erebus**, a 64 m diesel-electric deep-ocean research submarine, through a living shelf at a locked **60 FPS on Apple M2 / 8 GB** in the browser, with Blender-authored assets.
+- **The Yard** — a Kerbal-ish **submarine design calculator**: shape a hull, balance it, read the doctor, run a scripted dive test, and share the design card. Not CAD, not CFD, not certification.
+
+Phase 1 is shipped. Phase 2 is planned in documents 12–21 and built around one promise: **in 5 minutes, design a sub, understand why it floats/dives, run a dive test, diagnose the limiting factor, and share a design card.**
 
 ---
 
@@ -32,7 +37,7 @@ You start on the surface at dawn, the hull ticking as it warms in the sun. You d
 | Periscope / masts | Control room | P |
 | Walk interior, climb ladders | On foot | WASD, mouse, E, ladder auto-mantle |
 | Camera modes | Anywhere | Tab cycles: helm / walk / chase / orbit / photo |
-| Photo mode + capture | Anywhere | P in chase/walk? — dedicated key `F2`, saves PNG |
+| Photo mode + capture | Anywhere | `F2` toggles photo mode; capture saves a PNG |
 | Fast travel to stations | Interior | Click a station on the deck plan |
 | Expedition log | Anywhere | J |
 
@@ -115,7 +120,7 @@ Submarine/
 
 ---
 
-## 7. The document set
+## 7. The Phase 1 document set
 
 1. [`plan/01-art-direction.md`](plan/01-art-direction.md) — look, light, grade, lens, typography, UI language.
 2. [`plan/02-world-and-ocean.md`](plan/02-world-and-ocean.md) — bathymetry, biomes, water optics, weather, landmarks.
@@ -169,4 +174,48 @@ No cutscenes. The log updates when you are near and looking. The world tells it.
 
 ---
 
-*Plan authored for build on 2026-12-12. Machine: Apple M2, 8 GB, macOS, Chrome. Blender 5.3.0.*
+## 11. Phase 2 — The Yard (Submarine Sandbox)
+
+**Positioning.** A hobby/educational submarine design calculator with a living 3D stage. It is **not** CAD, **not** CFD and **not** an engineering certification. It is a place to shape a boat, watch it float, run a scripted dive and understand *why* it behaved that way.
+
+**The five-minute loop**
+
+| Minute | Step | What the product proves |
+|---|---|---|
+| 0:00 | **Choose** a mission or preset | There is a credible starting point |
+| 0:45 | **Shape** length, diameter, taper, material | The boat changes immediately |
+| 1:45 | **Balance** ballast, battery, crew, trim | Mass, CG and CB are visible |
+| 3:00 | **Read** the doctor's top three issues | The boat is diagnosable |
+| 3:45 | **Test** the scripted dive | It behaves in time, not just on paper |
+| 4:40 | **Share** a card or a link | The design is theirs |
+
+**Interface rule.** The 3D stage is full-bleed and is the main screen. Controls live in a top rail, a left rail, a single right sheet and a bottom strip. No box inside a box, no modal, no dialog over the boat. The only full-screen surface is the share card. The camera frames the hull inside the aperture left by the panels, and the hull's draft and pitch are driven by the solved hydrostatics, so adding lead visibly settles the boat.
+
+**Phase 2 document set**
+
+1. [`plan/12-sandbox-product.md`](plan/12-sandbox-product.md) — problem, promise, audiences, modes, MVP scope, missions, success criteria.
+2. [`plan/13-interface-system.md`](plan/13-interface-system.md) — screen anatomy, panel grammar, six tabs, four view modes, doctor placement, motion, keyboard, responsive rules.
+3. [`plan/14-hull-and-hydrostatics.md`](plan/14-hull-and-hydrostatics.md) — hull families, station table, volume and areas, drag, hull strength, mesh generation, preset fingerprints.
+4. [`plan/15-stability-and-ballast.md`](plan/15-stability-and-ballast.md) — mass ledger, waterline solve, BG/GM, trim, tanks, pumps, emergency blow, flags, worked examples.
+5. [`plan/16-power-and-life-support.md`](plan/16-power-and-life-support.md) — storage classes, motor, propeller, resistance, speed solve, endurance, dive-cycle energy, O₂/CO₂.
+6. [`plan/17-component-library.md`](plan/17-component-library.md) — schema, 60-entry catalogue, four presets, three missions, validation.
+7. [`plan/18-doctor-and-dive-test.md`](plan/18-doctor-and-dive-test.md) — 27 rules, ranking, fixes, dive state machine, failure codes, score, result sheet.
+8. [`plan/19-stage-exploded-and-share.md`](plan/19-stage-exploded-and-share.md) — showroom, camera, live hydrostatics, side/section views, exploded layout, share card and link.
+9. [`plan/20-architecture.md`](plan/20-architecture.md) — module map, design type, store and undo, analysis pipeline, routing, persistence, codec, CSS, testing, QA API.
+10. [`plan/21-build-plan.md`](plan/21-build-plan.md) — nine milestones, gates, task list, ownership, risks, cut order, definition of done.
+
+**Phase 2 pillars**
+
+1. **The boat is the interface.** Panels attach to the edges; the subject is never covered.
+2. **One surface, no boxes inside boxes.** Rows and hairlines, not nested cards.
+3. **Explain the why.** Every number has a reason and every problem has a fix.
+4. **Test, don't certify.** The dive test says “your pump is the bottleneck,” never “this is seaworthy.”
+5. **Generous library, honest ranges.** Generic classes, explicit assumptions, an educational disclaimer.
+6. **Make it yours.** Name, livery, hull number, a card worth sharing.
+7. **Five minutes to a result.** The first meaningful test is reachable before the manual.
+
+**Phase 2 definition of done.** A stranger opens Design Lab, picks the Kelp Skiff, sees that it is 63 kg too light, applies the fix, watches the boat settle, runs a 30 m dive, reads the limiting factor, exports a card and copies a link that reopens the same design — at 60 FPS, with the boat visible, without a modal.
+
+---
+
+*Phase 1 plan authored 2026-12-12. Phase 2 plan authored 2026-12-13. Machine: Apple M2, 8 GB, macOS, Chrome. Blender 5.3.0.*
