@@ -29,7 +29,7 @@
 | **Hull** | 64 m · 1,860 t · 650 m test depth |
 | **Interior** | 5 compartments · 11 doors · 4 ladders · 26 stations |
 | **Life** | ~12,000 creatures · 36 instanced batches |
-| **World** | 250k-triangle seabed · 5 landmarks · one continuous dive |
+| **World** | 250k-triangle seabed · 9 charted sites · one continuous dive |
 | **Frame** | 60 FPS at 2560 × 1600 |
 
 <br/>
@@ -55,7 +55,7 @@ your feet. Bulkheads are real, and the low ones crouch you automatically.
 - Control room, living quarters, machinery space, torpedo room, aft tunnel
 - 424k triangles of Blender-authored interior across five GLBs
 - Door-adjacency streaming: only the current and adjacent compartments render
-- Three practical lights per compartment, warm domes and chart lamps against cold steel
+- Only the current compartment's practicals are lit — warm domes and chart lamps against cold steel, three point lights in the control room, never all eleven
 - Stations for helm, dive, chart, periscope, wardroom, galley, engine and lower mess
 
 ## The water
