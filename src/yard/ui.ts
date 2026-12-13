@@ -197,6 +197,7 @@ export class YardUI {
   private panelHost: HTMLElement;
   private sheet: HTMLElement;
   private sheetHead: HTMLElement;
+  private sheetScroll: HTMLElement;
   private doctorHost: HTMLElement;
   private footReads: HTMLElement;
   private footDive: HTMLButtonElement;
@@ -334,6 +335,7 @@ export class YardUI {
     const sub = el('div', 'sheet-sub', 'Every later number starts here.');
     this.sheetHead.append(kicker, title, sub);
     const scroll = el('div', 'sheet-scroll');
+    this.sheetScroll = scroll;
     this.panelHost = el('div', 'panel-host');
     scroll.append(this.panelHost);
     this.doctorHost = el('div', 'doctor-host');
@@ -404,6 +406,8 @@ export class YardUI {
   private setTab(tab: TabId, silent = false) {
     if (this.diveMode !== 'idle') this.endDive();
     this.tab = tab;
+    // A new tab always starts at its heading, never at the previous tab's offset.
+    this.sheetScroll.scrollTop = 0;
     this.rail.querySelectorAll<HTMLButtonElement>('.rail-btn').forEach((b) => {
       setClass(b, 'on', b.dataset.tab === tab);
     });
@@ -1598,6 +1602,9 @@ export class YardUI {
     const live = this.stageDive.querySelector<HTMLElement>('#dive-phase');
     if (live) live.textContent = sim.pass ? 'DIVE COMPLETE · PASS' : `DIVE FAILED · ${sim.failure?.code ?? 'STOP'}`;
     this.buildDiveResult(sim);
+    // The result sheet owns the outcome now; keeping the live card up would
+    // stack two stamps and a second copy of the numbers over the boat.
+    this.stageDive.classList.remove('visible');
   }
 
   private buildDiveResult(sim: DiveSim) {
@@ -1659,7 +1666,7 @@ export class YardUI {
     }
     wrap.append(el('div', 'result-foot', 'SIMULATION: fixed 20 Hz solver, compressed clock. Scores are educational, not certifying.'));
     this.panelHost.replaceChildren(wrap);
-    this.panelHost.scrollTop = 0;
+    this.sheetScroll.scrollTop = 0;
   }
 
   private endDive() {

@@ -18,8 +18,12 @@
 </p>
 
 <p align="center">
+  <a href="https://abhinav-prabhakar.github.io/Abyssal/"><img alt="Live demo" src="https://img.shields.io/badge/OPEN_THE_LIVE_DEMO-1f6f5c?style=flat-square" /></a>
+</p>
+
+<p align="center">
   <i>A hand-built submarine simulator in the browser. Sixty-four metres of riveted steel,<br/>
-  five walkable compartments, and an ocean that absorbs light one wavelength at a time.</i>
+  five walkable compartments, and a design lab that tells you whether she floats.</i>
 </p>
 
 <br/>
@@ -112,6 +116,40 @@ crabs, tube worms and ancient coral.
   <sub><b>First light</b> — rivets, limber holes and a hull built for pressure.</sub>
 </p>
 
+## The Yard
+
+The second mode, behind `#/yard`: draw a boat, watch the hydrostatics move, and find out
+whether she dives before you commit. Five hull families, four materials, and a doctor that
+names the problem and hands you the fix.
+
+- Live displacement, draft, CG/CB, submerged BG and surfaced GM on every edit
+- Six panels: hull, mass budget, ballast, power, crew, water & mission
+- 27-rule design doctor with one-click, undoable fixes and a "why" for each
+- Scripted dive test at a fixed 20 Hz — flood, descend, hold, blow, surface
+- Exploded technical view, SVG side elevation and a computed midship section
+- A 1600 × 1000 share card and a link that carries the whole design
+
+<p align="center">
+  <img src="art/readme/yard.jpg" alt="The Yard design lab with the Kelp Skiff" width="100%" />
+  <br/>
+  <sub><b>The Yard</b> — Kelp Skiff, one tank short of neutral, with the doctor already talking.</sub>
+</p>
+
+<table>
+<tr>
+<td width="50%">
+  <img src="art/readme/yard-exploded.jpg" alt="Exploded view of every component" />
+  <br/>
+  <sub><b>Exploded</b> — every part, its mass and its station.</sub>
+</td>
+<td width="50%">
+  <img src="art/readme/yard-dive.jpg" alt="A completed 30 metre dive test" />
+  <br/>
+  <sub><b>Dive test</b> — 30 m, 20 minutes on station, home with reserve.</sub>
+</td>
+</tr>
+</table>
+
 <br/>
 
 ## Performance
@@ -139,8 +177,8 @@ npm install
 npm run dev
 ```
 
-Open **http://127.0.0.1:5173**, then press **Enter** to begin. `npm run build` produces a
-static `dist/`.
+Open **http://127.0.0.1:5173**, then press **Enter** to begin. `#/yard` opens the design
+lab; `#/yard/kelp` starts the 63 kg demo. `npm run build` writes the static site to `docs/`.
 
 Requires Node 20+, a WebGL2 browser and a reasonably modern GPU.
 
@@ -182,6 +220,8 @@ Requires Node 20+, a WebGL2 browser and a reasonably modern GPU.
 | `src/sub` | Authored exterior, pivots, 120 Hz physics |
 | `src/interior` | Hull-local walking, doors, ladders, stations |
 | `src/life` | Instanced fauna and flora |
+| `src/design` | Design model, hull maths, mass, power, doctor, share codec |
+| `src/yard` | Design-lab scene, drawings, dive test and interface |
 | `src/fx` | Bloom, FXAA, underwater grade, film grain |
 | `src/audio` | Synthesised beds and cues |
 | `shaders/` | Hand-written GLSL |
